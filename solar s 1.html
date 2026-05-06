@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarWise AI | Smart Energy Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;700&family=Inter:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00e5ff;
+            --primary-glow: rgba(0, 229, 255, 0.3);
+            --secondary: #7000ff;
+            --bg-dark: #050508;
+            --surface: #0f0f13;
+            --surface-accent: #1a1a22;
+            --text-main: #ffffff;
+            --text-dim: #b0b0b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 0;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            gap: 60px;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: var(--surface);
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 60px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--border);
+            background-image:
+                radial-gradient(circle at 80% 20%, rgba(0, 229, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(112, 0, 255, 0.05) 0%, transparent 40%);
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Urbanist', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .slide-title {
+            font-size: 42px;
+            margin-bottom: 30px;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .slide-title::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        p,
+        li,
+        td {
+            font-size: 19px;
+            line-height: 1.6;
+            color: var(--text-dim);
+            font-weight: 300;
+        }
+
+        .accent {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        /* Dashboard Component Styling */
+        .mockup-container {
+            background: #000;
+            border-radius: 16px;
+            border: 1px solid #333;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #222;
+        }
+
+        .stat-card {
+            background: #15151a;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #222;
+        }
+
+        .stat-val {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .tile-card {
+            background: var(--surface-accent);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .tile-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .tile-card i {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        /* Animation */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-container>* {
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 40px;
+            left: 60px;
+            right: 60px;
+            display: flex;
+            justify-content: space-between;
+            color: #444;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Slide 1: Title -->
+    <div class="slide-container">
+        <div class="content-area" style="text-align: center;">
+            <div
+                style="display: inline-flex; align-items: center; gap: 15px; background: rgba(0, 229, 255, 0.1); padding: 10px 25px; border-radius: 50px; border: 1px solid var(--primary-glow); margin-bottom: 30px;">
+                <i class="fa-solid fa-bolt-lightning" style="color: var(--primary);"></i>
+                <span style="font-size: 14px; font-weight: 700; letter-spacing: 3px; color: var(--primary);">AI-DRIVEN
+                    ENERGY MANAGEMENT</span>
+            </div>
+            <h1 style="font-size: 96px; line-height: 0.9; margin-bottom: 20px; letter-spacing: -2px;">SolarWise <span
+                    style="color: var(--primary)">AI</span></h1>
+            <h2 style="font-size: 36px; font-weight: 300; color: var(--text-dim); margin-bottom: 60px;">The Next
+                Generation Smart Energy Dashboard</h2>
+            <div style="display: flex; justify-content: center; gap: 20px;">
+                <div class="stat-card" style="width: 200px;">
+                    <div class="stat-val">25%</div>
+                    <div class="stat-label">Efficiency Increase</div>
+                </div>
+                <div class="stat-card" style="width: 200px;">
+                    <div class="stat-val">AI/ML</div>
+                    <div class="stat-label">Core Engine</div>
+                </div>
+                <div class="stat-card" style="width: 200px;">
+                    <div class="stat-val">Real-time</div>
+                    <div class="stat-label">Sync Frequency</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Product Launch 2024</span><span>01</span></div>
+    </div>
+
+    <!-- Slide 2: The Problem -->
+    <div class="slide-container">
+        <h2 class="slide-title">The "Dumb" Solar Problem</h2>
+        <div class="content-area">
+            <div class="grid-2">
+                <div>
+                    <h3>Fragmentation & Inefficiency</h3>
+                    <p>Standard solar installations provide data, but no <strong>insights</strong>. Users are left
+                        guessing about their ROI and performance.</p>
+                    <ul style="margin-top: 30px; list-style: none;">
+                        <li style="margin-bottom: 20px;"><i class="fa-solid fa-xmark"
+                                style="color: #ff4444; margin-right: 15px;"></i> <span class="accent">Reactive
+                                Maintenance:</span> Issues are only found after a significant drop in yield.</li>
+                        <li style="margin-bottom: 20px;"><i class="fa-solid fa-xmark"
+                                style="color: #ff4444; margin-right: 15px;"></i> <span class="accent">Weather
+                                Blindness:</span> No intelligent adjustment for upcoming cloud cover or storms.</li>
+                        <li style="margin-bottom: 20px;"><i class="fa-solid fa-xmark"
+                                style="color: #ff4444; margin-right: 15px;"></i> <span class="accent">Grid
+                                Ignorance:</span> Missing out on peak-shaving and Time-of-Use (TOU) optimization.</li>
+                    </ul>
+                </div>
+                <div style="text-align: center; opacity: 0.3;">
+                    <i class="fa-solid fa-plug-circle-exclamation" style="font-size: 240px; color: #666;"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Market Gap Analysis</span><span>02</span></div>
+    </div>
+
+    <!-- Slide 3: Our Solution -->
+    <div class="slide-container">
+        <h2 class="slide-title">Introducing SolarWise AI</h2>
+        <div class="content-area">
+            <div class="grid-2">
+                <div class="mockup-container">
+                    <div class="dashboard-header">
+                        <div style="font-size: 14px; color: var(--primary);">SYSTEM HEALTH: OPTIMAL</div>
+                        <div style="font-size: 12px;">LIVE FEED <i class="fa-solid fa-circle"
+                                style="color: #00ff00; font-size: 8px;"></i></div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                        <div class="stat-card" style="background: #0a0a0f;">
+                            <div class="stat-label">Generation</div>
+                            <div class="stat-val">8.4 kW</div>
+                        </div>
+                        <div class="stat-card" style="background: #0a0a0f;">
+                            <div class="stat-label">Consumption</div>
+                            <div class="stat-val">3.2 kW</div>
+                        </div>
+                    </div>
+                    <div
+                        style="height: 120px; background: linear-gradient(to bottom, #111, #000); border-radius: 8px; border: 1px solid #222; display: flex; align-items: flex-end; padding: 10px; gap: 5px;">
+                        <!-- CSS Bar Chart -->
+                        <div style="flex:1; height: 30%; background: var(--primary); opacity: 0.3;"></div>
+                        <div style="flex:1; height: 45%; background: var(--primary); opacity: 0.5;"></div>
+                        <div style="flex:1; height: 80%; background: var(--primary);"></div>
+                        <div style="flex:1; height: 60%; background: var(--primary); opacity: 0.7;"></div>
+                    </div>
+                </div>
+                <div>
+                    <h3>The Intelligence Layer</h3>
+                    <p>SolarWise AI sits on top of your existing hardware, turning raw metrics into actionable energy
+                        strategy.</p>
+                    <div class="tile-card" style="margin-top: 30px;">
+                        <h4 class="accent"><i class="fa-solid fa-brain"></i> Neural Network Forecasting</h4>
+                        <p style="font-size: 16px;">We predict energy yield 48 hours in advance with 98.4% accuracy
+                            using satellite weather data and historical local patterns.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Solution Overview</span><span>03</span></div>
+    </div>
+
+    <!-- Slide 4: Predictive Analytics -->
+    <div class="slide-container">
+        <h2 class="slide-title">Predictive Yield Modeling</h2>
+        <div class="content-area">
+            <div class="grid-2">
+                <div>
+                    <h3>Anticipating the Sun</h3>
+                    <p>Most dashboards tell you what happened <strong>yesterday</strong>. SolarWise tells you what's
+                        happening <strong>tomorrow</strong>.</p>
+                    <div style="margin-top: 30px; border-left: 2px solid var(--primary); padding-left: 20px;">
+                        <p style="font-size: 17px; margin-bottom: 15px;">"By analyzing 200+ weather variables, our AI
+                            suggests the optimal time to run high-load appliances."</p>
+                        <span class="accent">— Head of Engineering</span>
+                    </div>
+                </div>
+                <div style="background: #111; padding: 30px; border-radius: 20px; border: 1px solid #222;">
+                    <div style="font-size: 14px; margin-bottom: 20px; color: #888;">AI ACCURACY BENCHMARK</div>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <div
+                            style="height: 40px; background: #1a1a1a; border-radius: 20px; position: relative; overflow: hidden;">
+                            <div
+                                style="width: 98%; height: 100%; background: var(--primary); display: flex; align-items: center; padding-left: 15px; color: #000; font-weight: 700;">
+                                SolarWise AI (98%)</div>
+                        </div>
+                        <div
+                            style="height: 40px; background: #1a1a1a; border-radius: 20px; position: relative; overflow: hidden;">
+                            <div
+                                style="width: 65%; height: 100%; background: #444; display: flex; align-items: center; padding-left: 15px; color: #fff; font-weight: 700;">
+                                Legacy Dashboards (65%)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Core Technology</span><span>04</span></div>
+    </div>
+
+    <!-- Slide 5: Smart Optimization -->
+    <div class="slide-container">
+        <h2 class="slide-title">Autonomous Optimization</h2>
+        <div class="content-area">
+            <div class="grid-2">
+                <div class="image-box"
+                    style="background: #111; border-radius: 20px; height: 400px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fa-solid fa-gears" style="font-size: 160px; color: var(--primary); opacity: 0.5;"></i>
+                </div>
+                <div>
+                    <h3>Peak Shaving & Load Balancing</h3>
+                    <p>Automate your energy savings without lifting a finger.</p>
+                    <div style="margin-top: 25px;">
+                        <div class="tile-card" style="margin-bottom: 20px; padding: 20px;">
+                            <h4 class="accent">Dynamic TOU Management</h4>
+                            <p style="font-size: 15px;">Switches consumption to battery power during high-rate periods
+                                and recharges when grid rates are lowest.</p>
+                        </div>
+                        <div class="tile-card" style="padding: 20px;">
+                            <h4 class="accent">EV Smart Charging</h4>
+                            <p style="font-size: 15px;">Syncs your car charging specifically with peak solar generation
+                                periods to maximize "green" miles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Value Proposition</span><span>05</span></div>
+    </div>
+
+    <!-- Slide 6: Technical Architecture -->
+    <div class="slide-container">
+        <h2 class="slide-title">System Architecture</h2>
+        <div class="content-area">
+            <div style="display: flex; justify-content: space-around; text-align: center;">
+                <div>
+                    <div class="stat-card"
+                        style="height: 120px; width: 220px; margin-bottom: 20px; display: flex; flex-direction: column; justify-content: center;">
+                        <i class="fa-solid fa-microchip"></i>
+                        <div style="margin-top: 10px; font-weight: 700;">Edge Gateway</div>
+                    </div>
+                    <p style="font-size: 14px;">Local data processing</p>
+                </div>
+                <i class="fa-solid fa-arrow-right" style="margin-top: 50px; color: #333;"></i>
+                <div>
+                    <div class="stat-card"
+                        style="height: 120px; width: 220px; border-color: var(--primary); margin-bottom: 20px; display: flex; flex-direction: column; justify-content: center;">
+                        <i class="fa-solid fa-cloud" style="color: var(--primary);"></i>
+                        <div style="margin-top: 10px; font-weight: 700;">ML Cloud Engine</div>
+                    </div>
+                    <p style="font-size: 14px;">Inference & Forecasting</p>
+                </div>
+                <i class="fa-solid fa-arrow-right" style="margin-top: 50px; color: #333;"></i>
+                <div>
+                    <div class="stat-card"
+                        style="height: 120px; width: 220px; margin-bottom: 20px; display: flex; flex-direction: column; justify-content: center;">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <div style="margin-top: 10px; font-weight: 700;">User Dashboard</div>
+                    </div>
+                    <p style="font-size: 14px;">Web, iOS, & Android</p>
+                </div>
+            </div>
+            <div style="margin-top: 60px; text-align: center;">
+                <p><span class="accent">Secure & Private:</span> AES-256 encryption for all telemetry data with
+                    GDPR-compliant cloud storage.</p>
+            </div>
+        </div>
+        <div class="footer"><span>Engineering Stack</span><span>06</span></div>
+    </div>
+
+    <!-- Slide 7: Scalability -->
+    <div class="slide-container">
+        <h2 class="slide-title">Residential to Industrial</h2>
+        <div class="content-area">
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+                <div class="tile-card">
+                    <i class="fa-solid fa-house"></i>
+                    <h3>Home Edition</h3>
+                    <p style="font-size: 15px;">Optimized for small systems (5-15 kW). Focuses on bill reduction and
+                        self-sufficiency.</p>
+                </div>
+                <div class="tile-card" style="border-color: var(--secondary);">
+                    <i class="fa-solid fa-building" style="color: var(--secondary);"></i>
+                    <h3>Enterprise Pro</h3>
+                    <p style="font-size: 15px;">Fleet management for commercial rooftops. Multi-site aggregation and ESG
+                        reporting tools.</p>
+                </div>
+                <div class="tile-card">
+                    <i class="fa-solid fa-solar-panel"></i>
+                    <h3>Utility Connect</h3>
+                    <p style="font-size: 15px;">API-first approach for solar farm operators. Advanced curtailment
+                        management and grid sync.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Product Tiers</span><span>07</span></div>
+    </div>
+
+    <!-- Slide 8: Roadmap -->
+    <div class="slide-container">
+        <h2 class="slide-title">Roadmap to Net Zero</h2>
+        <div class="content-area">
+            <div style="position: relative; padding-top: 80px;">
+                <div style="position: absolute; top: 120px; left: 0; right: 0; height: 2px; background: #222;"></div>
+                <div style="display: flex; justify-content: space-between;">
+                    <div style="width: 200px; text-align: center; position: relative;">
+                        <div
+                            style="width: 30px; height: 30px; background: var(--primary); border-radius: 50%; margin: 0 auto 20px; border: 5px solid var(--bg-dark);">
+                        </div>
+                        <h4 class="accent">Q4 2024</h4>
+                        <p style="font-size: 14px;">Public Beta Launch & Inverter Integration</p>
+                    </div>
+                    <div style="width: 200px; text-align: center; position: relative;">
+                        <div
+                            style="width: 30px; height: 30px; background: #444; border-radius: 50%; margin: 0 auto 20px; border: 5px solid var(--bg-dark);">
+                        </div>
+                        <h4>Q2 2025</h4>
+                        <p style="font-size: 14px;">V2G (Vehicle-to-Grid) Support</p>
+                    </div>
+                    <div style="width: 200px; text-align: center; position: relative;">
+                        <div
+                            style="width: 30px; height: 30px; background: #444; border-radius: 50%; margin: 0 auto 20px; border: 5px solid var(--bg-dark);">
+                        </div>
+                        <h4>Q4 2025</h4>
+                        <p style="font-size: 14px;">Community Energy Sharing P2P</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><span>Strategic Timeline</span><span>08</span></div>
+    </div>
+
+    <!-- Slide 9: Join the Revolution -->
+    <div class="slide-container" style="background: radial-gradient(circle at center, #111 0%, #000 100%);">
+        <div class="content-area" style="text-align: center;">
+            <h1 style="font-size: 72px; margin-bottom: 20px;">Ready to go <span class="accent">SolarWise</span>?</h1>
+            <p style="font-size: 24px; color: var(--text-dim); margin-bottom: 50px;">Join 5,000+ early adopters
+                transforming their energy future.</p>
+            <div
+                style="display: inline-block; background: var(--primary); color: #000; padding: 15px 40px; border-radius: 12px; font-weight: 800; cursor: pointer;">
+                BOOK A LIVE DEMO
+            </div>
+            <div
+                style="margin-top: 80px; color: #444; font-size: 14px; display: flex; justify-content: center; gap: 40px;">
+                <span><i class="fa-solid fa-envelope accent"></i> hello@solarwise.ai</span>
+                <span><i class="fa-solid fa-globe accent"></i> www.solarwise.ai</span>
+                <span><i class="fa-brands fa-x-twitter accent"></i> @SolarWiseAI</span>
+            </div>
+        </div>
+        <div class="footer"><span>Final Contact</span><span>09</span></div>
+    </div>
+
+</body>
+
+</html>
